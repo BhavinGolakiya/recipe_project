@@ -1,0 +1,221 @@
+{
+	"info": {
+		"_postman_id": "c2c1f8bf-73e8-4b70-9ce7-8b8fbaeed72c",
+		"name": "Recipe Management API",
+		"description": "Django + GraphQL Recipe/Ingredient backend test collection",
+		"schema": "https://schema.getpostman.com/json/collection/v2.0.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Auth - Get Token",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"username\": \"admin\",\n  \"password\": \"admin@123\"\n}"
+				},
+				"url": "http://127.0.0.1:8000/api/token/"
+			},
+			"response": []
+		},
+		{
+			"name": "Ingredient - Create",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "Token 7b6748cd4c0824dcfed5cdddf27b04df4b5fd425",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"query\": \"mutation { createIngredient(name: \\\"Tomatoxss\\\", description: \\\"Fresh red tomatxoss\\\") { ok ingredient { id name description } } }\"\n}"
+				},
+				"url": "http://127.0.0.1:8000/graphql/"
+			},
+			"response": []
+		},
+		{
+			"name": "Ingredient - List",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "Token 7b6748cd4c0824dcfed5cdddf27b04df4b5fd425",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"query\": \"query { ingredients(search: \\\"tom\\\", limit: 10, offset: 0, orderBy: \\\"name\\\") { totalCount results { id name description } } }\"\n}"
+				},
+				"url": "http://127.0.0.1:8000/graphql/"
+			},
+			"response": []
+		},
+		{
+			"name": "Ingredient - Update",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "Token 7b6748cd4c0824dcfed5cdddf27b04df4b5fd425",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"query\": \"mutation { updateIngredient(id: 5, name: \\\"Cherrcjjcy Tomcccato\\\") { ok ingredient { id name description } } }\"\n}"
+				},
+				"url": "http://127.0.0.1:8000/graphql/"
+			},
+			"response": []
+		},
+		{
+			"name": "Ingredient - Delete",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "Token 7b6748cd4c0824dcfed5cdddf27b04df4b5fd425",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"query\": \"mutation { deleteIngredient(id: 5) { ok successMessage } }\"\n}"
+				},
+				"url": "http://127.0.0.1:8000/graphql/"
+			},
+			"response": []
+		},
+		{
+			"name": "Recipe - Create (with ingredients)",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "Token 7b6748cd4c0824dcfed5cdddf27b04df4b5fd425",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"query\": \"mutation { createRecipe(title: \\\"Tomato Saladds\\\", description: \\\"Freshds\\\", ingredientIds: [2,3,4]) { ok recipe { id title ingredientCount ingredients { id name } } } }\"\n}"
+				},
+				"url": "http://127.0.0.1:8000/graphql/"
+			},
+			"response": []
+		},
+		{
+			"name": "Recipe - Get details",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "Token 7b6748cd4c0824dcfed5cdddf27b04df4b5fd425",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"query\": \"query { recipe(id: 6) { id title ingredientCount ingredients { id name } } }\"\n}"
+				},
+				"url": "http://127.0.0.1:8000/graphql/"
+			},
+			"response": []
+		},
+		{
+			"name": "Recipe - Add ingredient",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "Token 7b6748cd4c0824dcfed5cdddf27b04df4b5fd425",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"query\": \"mutation { addIngredientToRecipe(recipeId: 7, ingredientId: 3) { ok recipe { id ingredientCount } } }\"\n}"
+				},
+				"url": "http://127.0.0.1:8000/graphql/"
+			},
+			"response": []
+		},
+		{
+			"name": "Recipe - Remove ingredient",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "Token 7b6748cd4c0824dcfed5cdddf27b04df4b5fd425",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"query\": \"mutation { removeIngredientFromRecipe(recipeId: 1, ingredientId: 3) { ok recipe { id ingredientCount } } }\"\n}"
+				},
+				"url": "http://127.0.0.1:8000/graphql/"
+			},
+			"response": []
+		}
+	],
+	"variable": [
+		{
+			"key": "token",
+			"value": ""
+		}
+	]
+}
